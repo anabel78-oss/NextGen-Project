@@ -83,21 +83,23 @@ const projects = [
         link: 'file:///C:/Upskill-project-week4/Pricing-tabel%20week%203/index.html'
     },
     {
-        id: 'market',
-        title: 'Afrimart Storefront',
-        category: 'web',
-        tag: 'Web',
-        color: '#f5a524',
-        description: 'Fast mobile-first ecommerce storefront.',
-        role: 'Lead Developer',
-        timeline: '6 months · 2021',
-        problem: 'The old shop loaded slowly on mobile data and lost shoppers at checkout.',
-        solution: 'Rebuilt the storefront in Next.js with image optimisation, saved carts and a one-page checkout.',
+        id: 'medaccess',
+        title: 'Medaccess',
+        category: 'product',
+        tag: 'Product',
+        color: '#14c8a8',
+        description: 'Offline-first EMR for Nigerian public hospitals in low-connectivity settings (Genesys).',
+        role: 'Product Manager',
+        timeline: 'Genesys',
+        problem: 'Public hospitals in rural Nigeria struggle with low connectivity, making paper-based patient records hard to retrieve and manage.',
+        solution: 'Led rural healthcare research uncovering 5 workflow gaps. Usability testing with 12 workers cut record-retrieval time by 30%.',
         results: [
-            ['1.4s', 'Mobile load time'],
-            ['+38%', 'Checkout conversion'],
-            ['80k', 'Monthly shoppers']
-        ]
+            ['5', 'workflow gaps uncovered'],
+            ['12', 'workers tested'],
+            ['-30%', 'record-retrieval time']
+        ],
+        image: 'image/Medaccess.png',
+        link: 'https://docs.google.com/presentation/d/1ZlVusNLMw-3talWCMKROH8uCf0WWxAh-/edit?usp=sharing&ouid=116636952851843823139&rtpof=true&sd=true'
     },
     {
         id: 'clinic',
@@ -425,16 +427,23 @@ class NavigationManager {
     bindCVButtons() {
         const cvBtn = $('#cvBtn');
         const cvBtn2 = $('#cvBtn2');
-        
-        const showCVToast = () => {
-            this.toast.show('Prototype: CV download will be linked to your PDF');
+        const cvHref = 'image/Anabel_Obieze_Product_Manager_CV.pdf';
+        const cvName = 'Anabel_Obieze_Product_Manager_CV.pdf';
+
+        const downloadCV = () => {
+            const link = document.createElement('a');
+            link.href = cvHref;
+            link.download = cvName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         };
-        
-        if (cvBtn) cvBtn.addEventListener('click', showCVToast);
+
+        if (cvBtn) cvBtn.addEventListener('click', downloadCV);
         if (cvBtn2) {
             cvBtn2.addEventListener('click', () => {
                 this.closeMobileMenu();
-                showCVToast();
+                downloadCV();
             });
         }
     }
